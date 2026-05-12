@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import { Geist } from "next/font/google";
+import "./globals.css";
+
+const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Compañía de Bomberos B-120 | San Juan de Miraflores",
+  description:
+    "Compañía de Bomberos B-120, San Juan de Miraflores, Lima, Perú. Protegiendo nuestra comunidad desde 1997. Emergencias: 116.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="es" className={`${geist.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">{children}</body>
+    </html>
+  );
+}
